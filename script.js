@@ -100,7 +100,20 @@ function nombreDeVolsParAvion() {
     return { nomAvion: avion.nomAvion, nbVols: listeVols.length };
   });
 }
+//---------------Pour aller plus loin ---------------
 
+//TODO 9 - Question 8
+function capaciteParPilote() {
+  return pilotes.map((pilote) => {
+    const listeVols = vols.filter((vol) => vol.numPil === pilote.numPil);
+    let capacite = 0;
+    const listeAvions = listeVols.map((vol) => trouverAvion(vol.numAvion));
+    for (const avion of listeAvions) {
+      capacite += avion.capacite;
+    }
+    return { nomPil: pilote.nomPil, capacite: capacite };
+  });
+}
 // ---------- Affichages (ne pas modifier) ----------
 
 console.log("Question 1");
