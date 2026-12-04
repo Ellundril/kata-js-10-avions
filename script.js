@@ -34,8 +34,9 @@ function volsOsloParis() {
 function trouverPilote(numPil) {
   return pilotes.filter((pilote) => pilote.numPil === numPil);
 }
-function trouverAvion(numAvion) {}
-
+function trouverAvion(numAvion) {
+  return avions.filter((avion) => avion.numAvion === numAvion);
+}
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
