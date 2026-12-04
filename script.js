@@ -72,7 +72,14 @@ function dureeMoyenneVersParis() {
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
-function nombreDeVolsParPilote() {}
+function nombreDeVolsParPilote() {
+  let nbVolsPilote = [];
+  for (const pilote of pilotes) {
+    const tabVols = vols.filter((vol) => vol.numPil === pilote.numPil);
+    nbVolsPilote.push({ nomPil: pilote.nomPil, nbVols: tabVols.length });
+  }
+  return nbVolsPilote;
+}
 
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
