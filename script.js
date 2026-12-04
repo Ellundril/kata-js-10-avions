@@ -42,15 +42,9 @@ function trouverAvion(numAvion) {
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
 function villesDepartPilotesNice() {
-  const pilotesNice = pilotes.filter((pilote) => pilote.adresse === "Nice");
-  let volsPilotesNice = [];
-  for (const pilote of pilotesNice) {
-    for (const vol of vols) {
-      if (pilote.numPil === vol.numPil) {
-        volsPilotesNice.push(vol);
-      }
-    }
-  }
+  const volsPilotesNice = vols.filter(
+    (vol) => trouverPilote(vol.numPil).adresse === "Nice",
+  );
   return volsPilotesNice.map((vol) => vol.villeDep);
 }
 
