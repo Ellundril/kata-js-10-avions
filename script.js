@@ -121,6 +121,13 @@ function pilotesSansVol() {
     return vols.filter((vol) => vol.numPil === pilote.numPil).length === 0;
   });
 }
+//TODO 11 - Question 10
+function volsDepuisChezSoi() {
+  const volDepuisDomicile = vols.filter(
+    (vol) => vol.villeDep === trouverPilote(vol.numPil).adresse,
+  );
+  return volDepuisDomicile.map((vol) => vol.numVol);
+}
 // ---------- Affichages (ne pas modifier) ----------
 
 console.log("Question 1");
