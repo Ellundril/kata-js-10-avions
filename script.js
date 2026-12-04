@@ -78,7 +78,17 @@ function nombreDeVolsParPilote() {
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
-function pilotesAvionsDeParis() {}
+function pilotesAvionsDeParis() {
+  let noms = [];
+  for (const vol of vols) {
+    if (trouverAvion(vol.numAvion).loc === "Paris") {
+      if (!noms.includes(trouverPilote(vol.numPil).nomPil)) {
+        noms.push(trouverPilote(vol.numPil).nomPil);
+      }
+    }
+  }
+  return noms;
+}
 
 // TODO 8 — Question 7
 // Pour chaque avion, son nom et le nombre de vols effectués,
