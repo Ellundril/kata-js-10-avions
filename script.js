@@ -114,6 +114,13 @@ function capaciteParPilote() {
     return { nomPil: pilote.nomPil, capacite: capacite };
   });
 }
+
+//TODO 10 - Question 9
+function pilotesSansVol() {
+  return pilotes.filter((pilote) => {
+    return vols.filter((vol) => vol.numPil === pilote.numPil).length === 0;
+  });
+}
 // ---------- Affichages (ne pas modifier) ----------
 
 console.log("Question 1");
