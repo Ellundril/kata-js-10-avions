@@ -63,6 +63,7 @@ function dureeMoyenneVersParis() {
   }
   return Math.round((somme / volsVersParis.length) * 100) / 100;
 }
+// J'ai arrondi au centième pour avoir un résultat plus court et que ça corresponde à ma requête sql pour laquelle j'avais arrondi aussi
 
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
