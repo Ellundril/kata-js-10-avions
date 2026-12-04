@@ -94,7 +94,12 @@ function pilotesAvionsDeParis() {
 // Pour chaque avion, son nom et le nombre de vols effectués,
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
-function nombreDeVolsParAvion() {}
+function nombreDeVolsParAvion() {
+  return avions.map((avion) => {
+    listeVols = vols.filter((vol) => vol.numAvion === avion.numAvion);
+    return { nomAvion: avion.nomAvion, nbVols: listeVols.length };
+  });
+}
 
 // ---------- Affichages (ne pas modifier) ----------
 
