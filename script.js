@@ -170,9 +170,23 @@ console.table(pilotesAvionsDeParis());
 console.log("Question 7");
 console.table(nombreDeVolsParAvion());
 
+console.log("Question 8");
+console.table(capaciteParPilote());
+
+console.log("Question 9");
+console.table(pilotesSansVol());
+
+console.log("Question 10");
+console.table(volsDepuisChezSoi());
+
+console.log("Question 11");
+console.log(piloteLePlusLongTemps());
+
 // =====================================================
 // Questions de recul (réponds en commentaire ici)
-// 1.
-// 2.
-// 3.
+// 1. En JS on ne perds pas le concorde car la liste de ses vols est certes vide mais sa longueur est de 0 et comme on affiche la longueur de la liste de vols on le prends en compte même s'il n'a pas de correspondance avec la liste des vols.
+
+// 2. J'ai trouvé que les requêtes SQL étaient plus faciles que le JS sur tous les exercices. La syntaxe SQL est plus courte et puis comme on en a fait toute la semaine c'était peut-être plus automatique.
+
+// 3. Avec un millions de vols, il faut parcourir un millions de vol, pour chacun chercher un avion donc on va un million de fois chercher un avion et ensuite le .includes parcourt le tableau de noms que l'on a créé donc tout dépend du nombre de pilote mais on peut être vite sur de la complexité de 0(n²) j'imagine.
 // =====================================================
