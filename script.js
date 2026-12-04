@@ -19,7 +19,12 @@ function pilotesEtVillesDepart() {
 // TODO 2 — Question 2
 // Les vols au départ d'Oslo allant à Paris et décollant avant 18 heures.
 // Retourne les vols entiers.
-function volsOsloParis() {}
+function volsOsloParis() {
+  return vols.filter(
+    (vol) =>
+      vol.villeDep === "Oslo" && vol.villeAr === "Paris" && vol.heureDep < 18,
+  );
+}
 
 // ---------- Partie 2 — Jointures et calculs ----------
 
