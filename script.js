@@ -100,7 +100,53 @@ function nombreDeVolsParAvion() {
     return { nomAvion: avion.nomAvion, nbVols: listeVols.length };
   });
 }
+//---------------Pour aller plus loin ---------------
 
+//TODO 9 - Question 8
+function capaciteParPilote() {
+  return pilotes.map((pilote) => {
+    const listeVols = vols.filter((vol) => vol.numPil === pilote.numPil);
+    let capacite = 0;
+    const listeAvions = listeVols.map((vol) => trouverAvion(vol.numAvion));
+    for (const avion of listeAvions) {
+      capacite += avion.capacite;
+    }
+    return { nomPil: pilote.nomPil, capacite: capacite };
+  });
+}
+
+//TODO 10 - Question 9
+function pilotesSansVol() {
+  return pilotes.filter((pilote) => {
+    return vols.filter((vol) => vol.numPil === pilote.numPil).length === 0;
+  });
+}
+//TODO 11 - Question 10
+function volsDepuisChezSoi() {
+  const volDepuisDomicile = vols.filter(
+    (vol) => vol.villeDep === trouverPilote(vol.numPil).adresse,
+  );
+  return volDepuisDomicile.map((vol) => vol.numVol);
+}
+
+//TODO 12 - Question 11
+function piloteLePlusLongTemps() {
+  const dureesVols = vols.map((vol) => {
+    return { numPil: vol.numPil, duree: dureeVol(vol) };
+  });
+  return pilotes
+    .map((pilote) => {
+      let dureeTotal = 0;
+      const volsPilote = dureesVols.filter(
+        (vol) => vol.numPil === pilote.numPil,
+      );
+      for (const vol of volsPilote) {
+        dureeTotal += vol.duree;
+      }
+      return { nomPil: pilote.nomPil, dureeTotal: dureeTotal };
+    })
+    .sort((a, b) => b.dureeTotal - a.dureeTotal)[0];
+}
 // ---------- Affichages (ne pas modifier) ----------
 
 console.log("Question 1");
@@ -124,9 +170,23 @@ console.table(pilotesAvionsDeParis());
 console.log("Question 7");
 console.table(nombreDeVolsParAvion());
 
+console.log("Question 8");
+console.table(capaciteParPilote());
+
+console.log("Question 9");
+console.table(pilotesSansVol());
+
+console.log("Question 10");
+console.table(volsDepuisChezSoi());
+
+console.log("Question 11");
+console.log(piloteLePlusLongTemps());
+
 // =====================================================
 // Questions de recul (réponds en commentaire ici)
-// 1.
-// 2.
-// 3.
+// 1. En JS on ne perds pas le concorde car la liste de ses vols est certes vide mais sa longueur est de 0 et comme on affiche la longueur de la liste de vols on le prends en compte même s'il n'a pas de correspondance avec la liste des vols.
+
+// 2. J'ai trouvé que les requêtes SQL étaient plus faciles que le JS sur tous les exercices. La syntaxe SQL est plus courte et puis comme on en a fait toute la semaine c'était peut-être plus automatique.
+
+// 3. Avec un millions de vols, il faut parcourir un millions de vol, pour chacun chercher un avion donc on va un million de fois chercher un avion et ensuite le .includes parcourt le tableau de noms que l'on a créé donc tout dépend du nombre de pilote mais on peut être vite sur de la complexité de 0(n²) j'imagine.
 // =====================================================
