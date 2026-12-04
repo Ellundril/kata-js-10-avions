@@ -128,6 +128,25 @@ function volsDepuisChezSoi() {
   );
   return volDepuisDomicile.map((vol) => vol.numVol);
 }
+
+//TODO 12 - Question 11
+function piloteLePlusLongTemps() {
+  const dureesVols = vols.map((vol) => {
+    return { numPil: vol.numPil, duree: dureeVol(vol) };
+  });
+  return pilotes
+    .map((pilote) => {
+      let dureeTotal = 0;
+      const volsPilote = dureesVols.filter(
+        (vol) => vol.numPil === pilote.numPil,
+      );
+      for (const vol of volsPilote) {
+        dureeTotal += vol.duree;
+      }
+      return { nomPil: pilote.nomPil, dureeTotal: dureeTotal };
+    })
+    .sort((a, b) => b.dureeTotal - a.dureeTotal)[0];
+}
 // ---------- Affichages (ne pas modifier) ----------
 
 console.log("Question 1");
