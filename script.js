@@ -32,11 +32,12 @@ function volsOsloParis() {
 // trouverPilote(3) retourne l'objet du pilote numéro 3.
 // trouverAvion(4) retourne l'objet de l'avion numéro 4.
 function trouverPilote(numPil) {
-  return pilotes.filter((pilote) => pilote.numPil === numPil);
+  return pilotes.find((pilote) => pilote.numPil === numPil);
 }
 function trouverAvion(numAvion) {
-  return avions.filter((avion) => avion.numAvion === numAvion);
+  return avions.find((avion) => avion.numAvion === numAvion);
 }
+
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
