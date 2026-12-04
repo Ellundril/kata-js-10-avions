@@ -31,37 +31,75 @@ function volsOsloParis() {
 // TODO 3 — Les jointures
 // trouverPilote(3) retourne l'objet du pilote numéro 3.
 // trouverAvion(4) retourne l'objet de l'avion numéro 4.
-function trouverPilote(numPil) {}
-
-function trouverAvion(numAvion) {}
+function trouverPilote(numPil) {
+  return pilotes.find((pilote) => pilote.numPil === numPil);
+}
+function trouverAvion(numAvion) {
+  return avions.find((avion) => avion.numAvion === numAvion);
+}
 
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
-function villesDepartPilotesNice() {}
+function villesDepartPilotesNice() {
+  const volsPilotesNice = vols.filter(
+    (vol) => trouverPilote(vol.numPil).adresse === "Nice",
+  );
+  return volsPilotesNice.map((vol) => vol.villeDep);
+}
 
 // TODO 5 — Question 4
 // a. dureeVol(vol) retourne la durée d'un vol, en heures.
 // b. dureeMoyenneVersParis() retourne le temps moyen d'un vol à destination de Paris.
-function dureeVol(vol) {}
+function dureeVol(vol) {
+  return vol.heureAr - vol.heureDep;
+}
 
-function dureeMoyenneVersParis() {}
+function dureeMoyenneVersParis() {
+  const volsVersParis = vols.filter((vol) => vol.villeAr === "Paris");
+  let somme = 0;
+  for (const vol of volsVersParis) {
+    somme += dureeVol(vol);
+  }
+  return Math.round((somme / volsVersParis.length) * 100) / 100;
+}
+// J'ai arrondi au centième pour avoir un résultat plus court et que ça corresponde à ma requête sql pour laquelle j'avais arrondi aussi
 
 // TODO 6 — Question 5
 // Le nombre de vols de chaque pilote.
 // Retourne un tableau d'objets { nomPil, nbVols }.
-function nombreDeVolsParPilote() {}
+function nombreDeVolsParPilote() {
+  return pilotes.map((pilote) => {
+    const nbVols = vols.filter((vol) => vol.numPil === pilote.numPil).length;
+    return { nomPil: pilote.nomPil, nbVols: nbVols };
+  });
+}
 
 // TODO 7 — Question 6
 // Le nom des pilotes qui ont volé sur un avion localisé à Paris,
 // chaque nom une seule fois. Retourne un tableau de noms.
-function pilotesAvionsDeParis() {}
+function pilotesAvionsDeParis() {
+  let noms = [];
+  for (const vol of vols) {
+    if (trouverAvion(vol.numAvion).loc === "Paris") {
+      if (!noms.includes(trouverPilote(vol.numPil).nomPil)) {
+        noms.push(trouverPilote(vol.numPil).nomPil);
+      }
+    }
+  }
+  return noms;
+}
 
 // TODO 8 — Question 7
 // Pour chaque avion, son nom et le nombre de vols effectués,
 // y compris les avions qui n'ont fait aucun vol.
 // Retourne un tableau d'objets { nomAvion, nbVols }.
-function nombreDeVolsParAvion() {}
+function nombreDeVolsParAvion() {
+  return avions.map((avion) => {
+    listeVols = vols.filter((vol) => vol.numAvion === avion.numAvion);
+    return { nomAvion: avion.nomAvion, nbVols: listeVols.length };
+  });
+}
 
 // ---------- Affichages (ne pas modifier) ----------
 
