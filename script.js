@@ -31,8 +31,9 @@ function volsOsloParis() {
 // TODO 3 — Les jointures
 // trouverPilote(3) retourne l'objet du pilote numéro 3.
 // trouverAvion(4) retourne l'objet de l'avion numéro 4.
-function trouverPilote(numPil) {}
-
+function trouverPilote(numPil) {
+  return pilotes.filter((pilote) => pilote.numPil === numPil);
+}
 function trouverAvion(numAvion) {}
 
 // TODO 4 — Question 3
