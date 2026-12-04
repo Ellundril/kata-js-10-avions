@@ -40,7 +40,18 @@ function trouverAvion(numAvion) {
 // TODO 4 — Question 3
 // Les villes de départ des vols des pilotes habitant à Nice.
 // Retourne un tableau de villes.
-function villesDepartPilotesNice() {}
+function villesDepartPilotesNice() {
+  const pilotesNice = pilotes.filter((pilote) => pilote.adresse === "Nice");
+  let volsPilotesNice = [];
+  for (const pilote of pilotesNice) {
+    for (const vol of vols) {
+      if (pilote.numPil === vol.numPil) {
+        volsPilotesNice.push(vol);
+      }
+    }
+  }
+  return volsPilotesNice.map((vol) => vol.villeDep);
+}
 
 // TODO 5 — Question 4
 // a. dureeVol(vol) retourne la durée d'un vol, en heures.
